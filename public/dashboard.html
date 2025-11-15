@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Finança Casal</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>💑 Finança Casal</h1>
+                <div class="user-menu">
+                    <span id="userName">Usuário</span>
+                    <button onclick="logout()" class="btn-logout">Sair</button>
+                </div>
+            </div>
+        </header>
+
+        <div class="container">
+            <!-- Sistema de Código Casal -->
+            <div class="card casal-section">
+                <h2>👥 Seu Casal</h2>
+                <div id="casalStatus">
+                    <p class="casal-info">Você ainda não formou um casal.</p>
+                    <div class="casal-actions">
+                        <button onclick="gerarCodigo()" class="btn-primary">Gerar Código</button>
+                        <button onclick="mostrarEntrarCodigo()" class="btn-secondary">Entrar com Código</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gerenciar Planilhas -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>📊 Planilhas Financeiras</h2>
+                    <button onclick="mostrarCriarPlanilha()" class="btn-primary">Nova Planilha</button>
+                </div>
+                
+                <div id="planilhasList" class="planilhas-grid">
+                    <!-- Planilhas serão carregadas aqui -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Criar Planilha -->
+    <div id="modalCriarPlanilha" class="modal">
+        <div class="modal-content">
+            <h3>Nova Planilha</h3>
+            <form id="formCriarPlanilha">
+                <input type="text" id="nomePlanilha" placeholder="Nome da planilha" required>
+                <div class="modal-actions">
+                    <button type="button" onclick="fecharModal('modalCriarPlanilha')" class="btn-secondary">Cancelar</button>
+                    <button type="submit" class="btn-primary">Criar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Entrar com Código -->
+    <div id="modalEntrarCodigo" class="modal">
+        <div class="modal-content">
+            <h3>Entrar com Código do Casal</h3>
+            <form id="formEntrarCodigo">
+                <input type="text" id="codigoCasal" placeholder="Digite o código de 6 dígitos" maxlength="6" required>
+                <div class="modal-actions">
+                    <button type="button" onclick="fecharModal('modalEntrarCodigo')" class="btn-secondary">Cancelar</button>
+                    <button type="submit" class="btn-primary">Entrar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Código Gerado -->
+    <div id="modalCodigoGerado" class="modal">
+        <div class="modal-content">
+            <h3>🎉 Código Gerado!</h3>
+            <p>Compartilhe este código com seu parceiro:</p>
+            <div class="codigo-display" id="codigoDisplay"></div>
+            <p class="codigo-info">Expira em 48 horas</p>
+            <button onclick="fecharModal('modalCodigoGerado')" class="btn-primary">Entendi</button>
+        </div>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

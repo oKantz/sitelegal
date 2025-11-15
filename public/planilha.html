@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planilha - Finança Casal</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/planilha.css">
+</head>
+<body>
+    <div class="dashboard">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="header-left">
+                    <button onclick="voltarDashboard()" class="btn-back">← Voltar</button>
+                    <h1 id="nomePlanilha">Planilha</h1>
+                </div>
+                <div class="user-menu">
+                    <span id="userName">Usuário</span>
+                    <button onclick="logout()" class="btn-logout">Sair</button>
+                </div>
+            </div>
+        </header>
+
+        <div class="container">
+            <!-- Resumo Financeiro -->
+            <div class="resumo-financeiro">
+                <div class="resumo-card">
+                    <h3>💰 Total Guardado</h3>
+                    <div class="valor" id="totalGuardado">R$ 0,00</div>
+                </div>
+                <div class="resumo-card">
+                    <h3>🎯 Metas Ativas</h3>
+                    <div class="valor" id="totalMetas">R$ 0,00</div>
+                </div>
+                <div class="resumo-card">
+                    <h3>📈 Progresso</h3>
+                    <div class="valor" id="progresso">0%</div>
+                </div>
+            </div>
+
+            <div class="planilha-content">
+                <!-- Seção Salários -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2>💵 Controle de Salários</h2>
+                        <button onclick="mostrarAdicionarSalario()" class="btn-primary">Adicionar Salário</button>
+                    </div>
+                    
+                    <div class="filtros">
+                        <select id="filtroMes" onchange="carregarSalarios()">
+                            <option value="">Todos os meses</option>
+                            <!-- Meses serão preenchidos via JS -->
+                        </select>
+                    </div>
+
+                    <div id="salariosList" class="salarios-grid">
+                        <!-- Salários serão carregados aqui -->
+                    </div>
+                </div>
+
+                <!-- Seção Metas -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2>🎯 Metas Financeiras</h2>
+                        <button onclick="mostrarAdicionarMeta()" class="btn-primary">Nova Meta</button>
+                    </div>
+                    
+                    <div id="metasList" class="metas-grid">
+                        <!-- Metas serão carregadas aqui -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Adicionar Salário -->
+    <div id="modalSalario" class="modal">
+        <div class="modal-content">
+            <h3>Adicionar Salário</h3>
+            <form id="formSalario">
+                <div class="input-group">
+                    <label>Mês e Ano</label>
+                    <input type="month" id="mesAno" required>
+                </div>
+                <div class="input-group">
+                    <label>Salário Recebido (R$)</label>
+                    <input type="number" id="salarioValor" step="0.01" min="0" required>
+                </div>
+                <div class="input-group">
+                    <label>Valor Guardado (R$)</label>
+                    <input type="number" id="valorGuardado" step="0.01" min="0" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" onclick="fecharModal('modalSalario')" class="btn-secondary">Cancelar</button>
+                    <button type="submit" class="btn-primary">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Adicionar Meta -->
+    <div id="modalMeta" class="modal">
+        <div class="modal-content">
+            <h3>Nova Meta Financeira</h3>
+            <form id="formMeta">
+                <div class="input-group">
+                    <label>Nome da Meta</label>
+                    <input type="text" id="nomeMeta" placeholder="Ex: Geladeira, Viagem..." required>
+                </div>
+                <div class="input-group">
+                    <label>Valor Necessário (R$)</label>
+                    <input type="number" id="valorMeta" step="0.01" min="0" required>
+                </div>
+                <div class="input-group">
+                    <label>Observações (opcional)</label>
+                    <textarea id="observacoesMeta" rows="3" placeholder="Links, informações adicionais..."></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" onclick="fecharModal('modalMeta')" class="btn-secondary">Cancelar</button>
+                    <button type="submit" class="btn-primary">Criar Meta</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Detalhes da Meta -->
+    <div id="modalDetalhesMeta" class="modal">
+        <div class="modal-content">
+            <h3 id="detalhesMetaTitulo">Detalhes da Meta</h3>
+            <div class="meta-detalhes">
+                <div class="detalhe-item">
+                    <strong>Valor Necessário:</strong>
+                    <span id="detalhesValor">R$ 0,00</span>
+                </div>
+                <div class="detalhe-item">
+                    <strong>Observações:</strong>
+                    <p id="detalhesObservacoes" class="observacoes-text"></p>
+                </div>
+                <div class="detalhe-item">
+                    <strong>Criada em:</strong>
+                    <span id="detalhesData">-</span>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button type="button" onclick="fecharModal('modalDetalhesMeta')" class="btn-primary">Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/planilha.js"></script>
+</body>
+</html>

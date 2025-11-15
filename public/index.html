@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finança Casal - Login</title>
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+    <div class="container">
+        <div class="auth-container">
+            <div class="header">
+                <h1>💑 Finança Casal</h1>
+                <p>Planeje seu futuro financeiro juntos</p>
+            </div>
+
+            <div class="auth-forms">
+                <!-- Login Form -->
+                <div class="form-container active" id="login-form">
+                    <h2>Entrar</h2>
+                    <form id="loginForm">
+                        <div class="input-group">
+                            <label>Email</label>
+                            <input type="email" id="loginEmail" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Senha</label>
+                            <input type="password" id="loginSenha" required>
+                        </div>
+                        <button type="submit" class="btn-primary">Entrar</button>
+                    </form>
+                    <p class="switch-form">
+                        Não tem conta? <a href="#" onclick="showRegister()">Registre-se</a>
+                    </p>
+                </div>
+
+                <!-- Register Form -->
+                <div class="form-container" id="register-form">
+                    <h2>Registrar</h2>
+                    <form id="registerForm">
+                        <div class="input-group">
+                            <label>Nome</label>
+                            <input type="text" id="registerNome" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Email</label>
+                            <input type="email" id="registerEmail" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Senha</label>
+                            <input type="password" id="registerSenha" minlength="6" required>
+                        </div>
+                        <button type="submit" class="btn-primary">Criar Conta</button>
+                    </form>
+                    <p class="switch-form">
+                        Já tem conta? <a href="#" onclick="showLogin()">Entrar</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+</body>
+</html>
